@@ -1,0 +1,33 @@
+# sshd_config from an old jump host (example, not a real server)
+Include sshd_config.d/*.conf
+
+Port 22
+Protocol 2
+HostKey /etc/ssh/ssh_host_rsa_key
+HostKey /etc/ssh/ssh_host_dsa_key
+HostKey /etc/ssh/ssh_host_ed25519_key
+
+PermitRootLogin yes
+PasswordAuthentication yes
+PermitEmptyPasswords no
+ChallengeResponseAuthentication no
+UsePAM yes
+
+X11Forwarding yes
+PermitUserEnvironment yes
+LoginGraceTime 2m
+MaxAuthTries 10
+ClientAliveInterval 0
+LogLevel INFO
+
+Ciphers aes128-ctr,aes256-ctr,aes128-cbc,3des-cbc
+MACs hmac-sha2-256,hmac-sha1,hmac-md5
+KexAlgorithms curve25519-sha256,diffie-hellman-group14-sha1,diffie-hellman-group1-sha1
+
+Subsystem sftp /usr/lib/openssh/sftp-server
+
+Match User deploy
+    PasswordAuthentication yes
+    PermitTTY no
+Match Address 10.0.0.0/8
+    PermitRootLogin yes
